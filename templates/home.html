@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid" style="max-width: 650px; margin: 40px auto;">
+    <div class="card p-5" style="border: 2px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+        <h3 class="mb-4 fw-bold text-dark text-center" style="letter-spacing: -0.5px;">📋 오늘 업무 시간 등록</h3>
+        
+        {% if current_user %}
+        <div class="alert alert-success text-center fw-bold mb-4" style="background-color: #f0fdf4; color: #16a34a; border-color: #bbf7d0;">
+            💻 컴퓨터 자동 인식: <span class="fs-5 text-decoration-underline">{{ current_user.name }}</span> 님으로 연결됨
+        </div>
+        {% else %}
+        <div class="alert alert-warning text-center small mb-4">
+            ⚠️ 미등록 컴퓨터입니다. (내 IP: <strong>{{ user_ip }}</strong>)<br>
+            관리자 화면에서 이 IP 주소를 직원 이름과 함께 등록해 주세요.
+        </div>
+        {% endif %}
+
+        <form method="POST">
+            {% if not current_user %}
+            <div class="mb-4">
+                <label class="form-label fw-bold text-secondary">👤 직원명 (수동 선택)</label>
+                <select name="employee_id" class="form-select form-select-lg" required>
+                    <option value="" disabled selected>직원을 선택하세요</option>
+                    {% for emp in employees %}
+                    <option value="{{ emp.id }}">{{ emp.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+
+            <div class="mb-4 p-3" style="background-color: #f8fafc; border-left: 5px solid #4f46e5; border-radius: 4px 8px 8px 4px;">
+                <label class="form-label fw-extrabold text-dark fs-5">🌿 1. 참여 프로젝트명 선택</label>
+                <select name="project_id" class="form-select form-select-lg border-2" style="border-color: #cbd5e1; font-weight: 500;" required>
+                    <option value="" disabled selected>--- 진행 중인 프로젝트를 고르세요 ---</option>
+                    {% for proj in projects %}
+                    <option value="{{ proj.id }}">{{ proj.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-4 p-3" style="background-color: #f8fafc; border-left: 5px solid #0ea5e9; border-radius: 4px 8px 8px 4px;">
+                <label class="form-label fw-extrabold text-dark fs-5">📅 2. 업무 수행 날짜</label>
+                <input type="date" name="work_date" class="form-control form-control-lg border-2" style="border-color: #cbd5e1; font-weight: bold; color: #1e293b;" value="{{ today }}" required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-bold text-secondary">⏱️ 투입시간 (0.5시간 단위)</label>
+                <input type="number" name="hours" class="form-control form-control-lg" step="0.5" min="0.5" max="24" placeholder="예: 2.5" required>
+            </div>
+            
+            <div class="mb-4">
+                <label class="form-label fw-bold text-secondary">💬 상세 비고 (생략 가능)</label>
+                <input type="text" name="memo" class="form-control form-control-lg" placeholder="예: 현황도 작성, 도면 검토 등">
+            </div>
+
+            <button type="submit" class="btn btn-dark w-100 py-3 fs-5 fw-bold" style="border-radius: 8px;">💾 업무 내용 저장하기</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

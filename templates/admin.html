@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold mb-0">시스템 관리 및 설정</h4>
+        <a href="/export" class="btn btn-success fw-bold">Excel 데이터 내보내기</a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card p-4">
+                <h5 class="fw-bold mb-3">프로젝트 관리</h5>
+                <form method="POST" class="d-flex gap-2 mb-3">
+                    <input type="hidden" name="action" value="add_project">
+                    <input type="text" name="project_name" class="form-control" placeholder="새 프로젝트명 입력" required>
+                    <button type="submit" class="btn btn-dark text-nowrap">등록</button>
+                </form>
+                <ul class="list-group list-group-flush" style="max-height: 400px; overflow-y: auto;">
+                    {% for proj in projects %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                        <span>{{ proj.name }}</span>
+                        <a href="/admin/delete/project/{{ proj.id }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('삭제하시겠습니까?')">삭제</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-4">
+                <h5 class="fw-bold mb-3">직원 및 컴퓨터 IP 관리</h5>
+                <form method="POST" class="row g-2 mb-3">
+                    <input type="hidden" name="action" value="add_employee">
+                    <div class="col-6">
+                        <input type="text" name="employee_name" class="form-control" placeholder="직원 이름" required>
+                    </div>
+                    <div class="col-6 d-flex gap-2">
+                        <input type="text" name="employee_ip" class="form-control" placeholder="컴퓨터 IP (예: 192.168.0.50)" required>
+                        <button type="submit" class="btn btn-dark text-nowrap">등록</button>
+                    </div>
+                </form>
+                <ul class="list-group list-group-flush" style="max-height: 400px; overflow-y: auto;">
+                    {% for emp in employees %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                        <span><strong>{{ emp.name }}</strong> <small class="text-muted">({{ emp.ip_address }})</small></span>
+                        <a href="/admin/delete/employee/{{ emp.id }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('삭제하시겠습니까?')">삭제</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid">
+    <h4 class="fw-bold mb-4">대시보드 통계</h4>
+    
+    <div class="row g-3 mb-5">
+        <div class="col-md-4">
+            <div class="card p-3 text-center">
+                <div class="text-muted small fw-bold">전체 프로젝트 수</div>
+                <div class="fs-2 fw-bold mt-1 text-primary">{{ total_projects }}개</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-3 text-center">
+                <div class="text-muted small fw-bold">전체 직원 수</div>
+                <div class="fs-2 fw-bold mt-1 text-success">{{ total_employees }}명</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-3 text-center">
+                <div class="text-muted small fw-bold">이번 달 총 업무시간</div>
+                <div class="fs-2 fw-bold mt-1 text-dark">{{ this_month_hours }}시간</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card p-3">
+                <h6 class="fw-bold mb-3">프로젝트별 통계 (누적시간)</h6>
+                <canvas id="projChart"></canvas>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card p-3">
+                <h6 class="fw-bold mb-3">직원별 통계 (누적시간)</h6>
+                <canvas id="empChart"></canvas>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="card p-3">
+                <h6 class="fw-bold mb-3">분기별 통계 (2026년)</h6>
+                <canvas id="quarterChart" style="max-height: 300px;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const chartOptions = { responsive: true, scales: { y: { beginAtZero: true } } };
+
+    // 프로젝트별 차트
+    new Chart(document.getElementById('projChart'), {
+        type: 'bar',
+        data: { labels: {{ proj_labels|safe }}, datasets: [{ label: '시간', data: {{ proj_data|safe }}, backgroundColor: '#007bff' }] },
+        options: chartOptions
+    });
+
+    // 직원별 차트
+    new Chart(document.getElementById('empChart'), {
+        type: 'bar',
+        data: { labels: {{ emp_labels|safe }}, datasets: [{ label: '시간', data: {{ emp_data|safe }}, backgroundColor: '#28a745' }] },
+        options: chartOptions
+    });
+
+    // 분기별 차트
+    new Chart(document.getElementById('quarterChart'), {
+        type: 'bar',
+        data: { labels: {{ q_labels|safe }}, datasets: [{ label: '시간', data: {{ q_data|safe }}, backgroundColor: '#6c757d' }] },
+        options: chartOptions
+    });
+</script>
+{% endblock %}
